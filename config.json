@@ -1,0 +1,22 @@
+{
+    "input_serial": {
+        "port": "COM5",
+        "baudrate": 9600,
+        "bytesize": 8,
+        "parity": "N",
+        "stopbits": 1,
+        "receive_mode": "delimiter",
+        "delimiter": "\\r\\n",
+        "fixed_length": 20
+    },
+    "output_serial": {
+        "port": "COM8",
+        "baudrate": 9600,
+        "bytesize": 8,
+        "parity": "N",
+        "stopbits": 1,
+        "slave_address": 1
+    },
+    "update_interval": 10000,
+    "test_string": "ABCDEFGHIJ1234567890"
+}

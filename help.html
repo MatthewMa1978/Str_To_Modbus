@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>扫码枪_Modbus转接头 - 使用帮助</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #4CAF50;
+            margin-top: 20px;
+        }
+        h3 {
+            color: #333;
+            margin-top: 15px;
+        }
+        .section {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+        }
+        .code {
+            font-family: monospace;
+            background-color: #eee;
+            padding: 5px 10px;
+            border-radius: 3px;
+        }
+        .warning {
+            background-color: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        .success {
+            background-color: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 10px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <h1>扫码枪_Modbus转接头 - 使用帮助</h1>
+
+    <div class="section">
+        <h2>1. 软件简介</h2>
+        <p>本软件是一个扫码枪数据转Modbus-RTU协议的网关工具，主要功能包括：</p>
+        <ul>
+            <li>从串口接收扫码枪数据（字符串格式）</li>
+            <li>将字符串转换为ASCII码并存储到Modbus寄存器</li>
+            <li>作为Modbus-RTU从站响应主站读取请求</li>
+            <li>支持8个物料字符串匹配，驱动指示灯显示</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>2. 登录说明</h2>
+        <h3>2.1 账号登录</h3>
+        <p>使用用户名和密码登录，无使用时间限制：</p>
+        <ul>
+            <li>默认用户名：<span class="code">admin</span></li>
+            <li>默认密码：<span class="code">1234567890</span></li>
+        </ul>
+        
+        <h3>2.2 试用模式</h3>
+        <p>无需密码，可免费使用2小时，到期后需重新登录。</p>
+        <div class="warning">
+            <strong>注意：</strong>试用模式下所有页面顶部会显示红色倒计时。
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>3. 主画面</h2>
+        <p>主画面显示核心状态信息：</p>
+        <ul>
+            <li>当前接收到的字符串</li>
+            <li>ASCII数组值</li>
+            <li>8个物料指示灯（绿色表示匹配成功）</li>
+            <li>输入/输出串口状态</li>
+            <li>启动/停止按钮</li>
+            <li>测试数据发送功能</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>4. 设置页面</h2>
+        <h3>4.1 输入串口配置</h3>
+        <table>
+            <tr><th>参数</th><th>说明</th></tr>
+            <tr><td>串口</td><td>扫码枪连接的串口（如COM1）</td></tr>
+            <tr><td>波特率</td><td>串口通信速率（如9600、115200）</td></tr>
+            <tr><td>校验</td><td>奇偶校验（N无校验、E偶校验、O奇校验）</td></tr>
+            <tr><td>停止位</td><td>停止位数量（1或2）</td></tr>
+            <tr><td>接收模式</td><td>delimiter（分隔符）或 fixed_length（固定长度）</td></tr>
+            <tr><td>分隔符</td><td>字符串结束符，如\r\n</td></tr>
+            <tr><td>固定长度</td><td>固定长度模式下的字符串长度</td></tr>
+        </table>
+
+        <h3>4.2 输出串口配置</h3>
+        <table>
+            <tr><th>参数</th><th>说明</th></tr>
+            <tr><td>串口</td><td>Modbus主站连接的串口（如COM2）</td></tr>
+            <tr><td>波特率</td><td>串口通信速率</td></tr>
+            <tr><td>校验</td><td>奇偶校验</td></tr>
+            <tr><td>停止位</td><td>停止位数量</td></tr>
+            <tr><td>从站地址</td><td>Modbus从站地址（1-247）</td></tr>
+        </table>
+
+        <h3>4.3 用户设置</h3>
+        <p>点击"用户设置"按钮可修改用户名和密码。</p>
+    </div>
+
+    <div class="section">
+        <h2>5. 缓冲监视页面</h2>
+        <p>显示串口数据收发缓冲区：</p>
+        <ul>
+            <li><strong>输入缓冲区：</strong>显示扫码枪发送的数据</li>
+            <li><strong>识别结果：</strong>显示解析后的字符串和ASCII数组</li>
+            <li><strong>输出缓冲区：</strong>显示Modbus主站的请求和响应</li>
+        </ul>
+        <p>支持将缓冲区数据导出为CSV文件。</p>
+    </div>
+
+    <div class="section">
+        <h2>6. 寄存器页面</h2>
+        <p>显示Modbus保持寄存器40001~40020的实时值：</p>
+        <ul>
+            <li>地址：寄存器地址（40001-40020）</li>
+            <li>十六进制：寄存器的十六进制值</li>
+            <li>十进制：寄存器的十进制值</li>
+            <li>字符：寄存器对应的ASCII字符</li>
+        </ul>
+        <div class="success">
+            <strong>提示：</strong>每个寄存器存储2个ASCII字符，高字节在前，低字节在后。
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>7. 状态页面</h2>
+        <p>显示详细状态信息：</p>
+        <ul>
+            <li>8个物料指示灯状态</li>
+            <li>当前字符串和寄存器值</li>
+            <li>8个预制物料字符串配置</li>
+        </ul>
+        <p>预制字符串用于物料匹配，当扫码枪读取的字符串与某个预制字符串完全匹配时，对应的指示灯变绿。</p>
+    </div>
+
+    <div class="section">
+        <h2>8. Modbus寄存器映射</h2>
+        <table>
+            <tr><th>寄存器地址</th><th>内容</th></tr>
+            <tr><td>40001</td><td>第1-2个ASCII字符</td></tr>
+            <tr><td>40002</td><td>第3-4个ASCII字符</td></tr>
+            <tr><td>40003</td><td>第5-6个ASCII字符</td></tr>
+            <tr><td>...</td><td>...</td></tr>
+            <tr><td>40020</td><td>第39-40个ASCII字符</td></tr>
+        </table>
+        <p>字符串转换规则：字符串 → ASCII数组 → 每2个字符合并为1个16位寄存器值。</p>
+    </div>
+
+    <div class="section">
+        <h2>9. 故障排除</h2>
+        <h3>9.1 串口无法打开</h3>
+        <ul>
+            <li>检查串口是否被其他程序占用</li>
+            <li>确认串口号是否正确</li>
+            <li>检查USB转串口驱动是否安装</li>
+        </ul>
+
+        <h3>9.2 无法接收数据</h3>
+        <ul>
+            <li>确认扫码枪已正确连接</li>
+            <li>检查串口参数（波特率、校验等）是否匹配</li>
+            <li>确认接收模式和分隔符设置正确</li>
+        </ul>
+
+        <h3>9.3 Modbus主站无法读取数据</h3>
+        <ul>
+            <li>确认从站地址设置正确</li>
+            <li>检查输出串口参数是否匹配</li>
+            <li>确认网关已启动</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>10. 快捷键</h2>
+        <table>
+            <tr><th>快捷键</th><th>功能</th></tr>
+            <tr><td>F1</td><td>打开帮助文档</td></tr>
+            <tr><td>Ctrl+S</td><td>保存配置</td></tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>11. 技术支持</h2>
+        <p>如有问题，请联系技术支持：</p>
+        <ul>
+            <li>版本：v1.6</li>
+            <li>日期：2026年5月</li>
+        </ul>
+    </div>
+</body>
+</html>
